@@ -11,5 +11,7 @@
   <key>CFBundleShortVersionString</key><string>1.0</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
   <key>NSHighResolutionCapable</key><true/>
+  <key>NSAppDataUsageDescription</key>
+  <string>Mole Desk scans app support files and caches so Mole can show and clean removable data. Access is used only when you run a scan or cleanup.</string>
 </dict>
 </plist>

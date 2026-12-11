@@ -12,7 +12,7 @@ MOLE DESK — CÀI ĐẶT
 
 QUYỀN TRUY CẬP DỮ LIỆU ỨNG DỤNG
 
-Khi Mole quét dữ liệu của các ứng dụng khác, macOS có thể hỏi quyền truy cập. Để giảm các lần hỏi, mở System Settings > Privacy & Security > Full Disk Access, thêm Mole Desk rồi khởi động lại app. Full Disk Access cho phép truy cập rộng tới tệp trên máy; chỉ bật nếu bạn tin cậy bản Mole Desk đang dùng.
+Mole cần quét dữ liệu ứng dụng để tìm cache và tệp có thể dọn. macOS không cho app tự cấp quyền này. Để tránh các yêu cầu lặp lại, mở System Settings > Privacy & Security > Full Disk Access, thêm Mole Desk, bật quyền rồi khởi động lại app. Nếu máy có mục System & App Protection Override và lựa chọn Ask Every Time, chọn quyền luôn cho phép Mole Desk. Full Disk Access cho phép truy cập rộng tới tệp trên máy; chỉ bật nếu bạn tin cậy bản Mole Desk đang dùng.
 
 Yêu cầu macOS 13 trở lên. Bản cài hỗ trợ cả Apple Silicon và Intel.
 

@@ -1,7 +1,13 @@
 import SwiftUI
+import AppKit
 
 struct GatekeeperHelpView: View {
     @Environment(\.dismiss) private var dismiss
+
+    private func openPrivacySettings() {
+        guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") else { return }
+        NSWorkspace.shared.open(url)
+    }
 
     private let steps = [
         "Chọn Done để đóng cảnh báo macOS.",
@@ -52,13 +58,21 @@ struct GatekeeperHelpView: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Về quyền truy cập dữ liệu ứng dụng")
                     .font(.headline)
-                Text("Khi Mole quét dữ liệu của các ứng dụng khác, macOS có thể hỏi quyền truy cập. Để giảm các lần hỏi, mở System Settings > Privacy & Security > Full Disk Access, thêm Mole Desk rồi khởi động lại app.")
+                Text("Mole cần quét dữ liệu ứng dụng để tìm cache và tệp có thể dọn. macOS không cho app tự cấp quyền này. Hãy thêm Mole Desk vào Full Disk Access một lần trong Cài đặt hệ thống, rồi khởi động lại app để tránh các yêu cầu lặp lại.")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text("Full Disk Access cho phép truy cập rộng tới tệp trên máy. Chỉ bật nếu bạn tin cậy bản Mole Desk đang dùng.")
                     .font(.system(size: 11))
                     .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button(action: openPrivacySettings) {
+                    Label("Mở Cài đặt quyền riêng tư", systemImage: "lock.shield")
+                }
+                .buttonStyle(.borderedProminent)
+                Text("Trong Privacy & Security > Full Disk Access, bật Mole Desk. Nếu máy có mục System & App Protection Override và lựa chọn Ask Every Time, chọn quyền luôn cho phép Mole Desk.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(16)
