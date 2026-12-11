@@ -1,0 +1,10 @@
+.build*/
+module-cache*/
+swiftpm-cache/
+Resources/AppIcon.iconset/
+Resources/RoundTrip.iconset/
+Resources/Verify.iconset/
+Resources/AppIcon.icns
+Resources/AppIcon.png
+*.dmg
+/outputs/

@@ -1,0 +1,7 @@
+MOLE DESK — CÀI ĐẶT
+
+1. Kéo Mole Desk.app vào thư mục Applications.
+2. Mở ứng dụng. Nếu macOS cảnh báo ứng dụng chưa được xác minh, bấm chuột phải vào app, chọn Open, rồi chọn Open lần nữa.
+3. Nếu Mole chưa có trên máy, chọn Cài Mole trong app. Cần kết nối Internet. App dùng Homebrew nếu có; nếu không, cài Mole trong thư mục người dùng ~/.local/bin.
+
+Yêu cầu macOS 13 trở lên. Bản cài hỗ trợ cả Apple Silicon và Intel.

@@ -1,0 +1,30 @@
+# Mole Desk
+
+A native macOS SwiftUI front end for the Mole command line tool. The app detects existing Homebrew and user-prefix installations and streams stdout/stderr into the progress panel.
+
+## Build
+
+Run `./build.sh`. It creates a universal `outputs/MoleDesk.app` for Apple Silicon and Intel Macs.
+
+Run `./make_installer.sh` to create `outputs/MoleDesk-1.0.zip`; where macOS disk-image creation is available, it also creates `outputs/MoleDesk-1.0.dmg`. To install the ZIP, expand it on the other Mac and drag `MoleDesk.app` to Applications. To install the DMG, open it and drag the app to Applications. This build is not signed or notarized; on first launch, macOS may require right-clicking the app and choosing **Open**. The app needs an Internet connection to install Mole when it is missing.
+
+## Code layout
+
+- `Sources/MoleCore` contains the command catalog and shared domain models.
+- `Sources/MoleDesk/App` contains the app entry point.
+- `Sources/MoleDesk/Models` contains view state, command execution, and output parsing in separate files.
+- `Sources/MoleDesk/Views` contains the dashboard and reusable screen panels.
+- `Sources/MoleDesk/Theme` contains the board palette and circuit backdrop.
+- `Tools` contains the vector app-icon source and icon-bundle builder.
+
+The Swift package has separate `MoleCore` and `MoleDesk` targets. Keep changes to Mole process execution in `MoleModelExecution.swift`, output decoding in `MoleModelOutput.swift`, and screen components in their matching view files.
+
+## Use
+
+Open `outputs/MoleDesk.app`. If Mole is missing, choose **Cài Mole** in the sidebar. The app prefers `brew install mole` when Homebrew exists. Without Homebrew, it downloads and runs the official `tw93/Mole` installer into `~/.local/bin`, so Homebrew and administrator access are not required. The app asks before starting installation.
+
+Cleanup and maintenance actions start in dry-run mode. Turn dry-run off to apply a change; Mole actions that can alter files ask for confirmation first. Analyze accepts an optional folder path. The app shows the command output live and supports copying it.
+
+The Uninstall view loads Mole's installed-app list. Each row links to the app in Finder and has a per-app preview action. After previewing, use **Gỡ thật** for that app and confirm the removal.
+
+The app detects Mole in common Homebrew and user install locations.
