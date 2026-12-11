@@ -60,10 +60,28 @@ struct OutputPanel: View {
                 }
             }
 
-            DisclosureGroup("Chi tiết kỹ thuật",isExpanded:$model.detailsExpanded) {
+            VStack(alignment:.leading,spacing:8) {
+                Button {
+                    withAnimation(.easeInOut(duration:0.18)) { model.detailsExpanded.toggle() }
+                } label: {
+                    HStack(spacing:7) {
+                        Image(systemName:model.detailsExpanded ? "chevron.down" : "chevron.right")
+                            .font(.system(size:10,weight:.semibold))
+                        Text("Chi tiết kỹ thuật")
+                            .font(.system(size:12,weight:.medium))
+                        Spacer(minLength:0)
+                    }
+                    .frame(maxWidth:.infinity,alignment:.leading)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityValue(model.detailsExpanded ? "Đang mở" : "Đang đóng")
+
+                if model.detailsExpanded {
                 ScrollView { Text(model.output).font(.system(size:10,design:.monospaced)).foregroundStyle(.secondary).textSelection(.enabled).frame(maxWidth:.infinity,alignment:.leading).padding(10) }.frame(maxHeight:180).background(BoardTheme.raised,in:RoundedRectangle(cornerRadius:8))
                 HStack { Spacer();Button { NSPasteboard.general.clearContents();NSPasteboard.general.setString(model.output,forType:.string) } label:{Label("Sao chép chi tiết",systemImage:"doc.on.doc")}.buttonStyle(.bordered).controlSize(.small) }
-            }.font(.system(size:12,weight:.medium))
+                }
+            }
         }.padding(15).background(BoardTheme.panel,in:RoundedRectangle(cornerRadius:12)).overlay(RoundedRectangle(cornerRadius:12).stroke(BoardTheme.border.opacity(0.5),lineWidth:1))
     }
 }
