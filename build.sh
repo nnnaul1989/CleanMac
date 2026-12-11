@@ -23,4 +23,15 @@ if [ -f "$ROOT/Resources/AppIcon.icns" ]; then
   cp "$ROOT/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
   cp "$ROOT/Resources/AppIcon.png" "$APP/Contents/Resources/AppIcon.png"
 fi
+# The Swift linker signs the executable with its product name. Re-sign the
+# assembled app using the bundle identifier so macOS sees one consistent app.
+SIGNING_IDENTITY="${MOLEDESK_SIGNING_IDENTITY:--}"
+if [ "$SIGNING_IDENTITY" = "-" ]; then
+  /usr/bin/codesign --force --deep --sign - --identifier local.moledesk.app "$APP"
+  echo "Signed with an ad-hoc signature (permissions may need approval again after rebuilding)."
+else
+  /usr/bin/codesign --force --deep --options runtime --timestamp \
+    --sign "$SIGNING_IDENTITY" --identifier local.moledesk.app "$APP"
+  echo "Signed with $SIGNING_IDENTITY"
+fi
 echo "Built $APP"

@@ -4,9 +4,12 @@ A native macOS SwiftUI front end for the Mole command line tool. The app detects
 
 ## Build
 
-Run `./build.sh`. It creates a universal `outputs/MoleDesk.app` for Apple Silicon and Intel Macs.
+Run `./build.sh`. It creates a universal `outputs/MoleDesk.app` for Apple Silicon and Intel Macs. By default the app gets an ad-hoc signature with its bundle identifier. If you have an Apple Developer ID Application certificate installed, set `MOLEDESK_SIGNING_IDENTITY` to that certificate's name before building; a stable Developer ID signature lets macOS recognize the app across releases.
 
 Run `./make_installer.sh` to create `outputs/MoleDesk-1.0.zip`; where macOS disk-image creation is available, it also creates `outputs/MoleDesk-1.0.dmg`. To install the ZIP, expand it on the other Mac and drag `Mole Desk.app` to Applications. To install the DMG, open it and drag the app to Applications. This build is not signed or notarized. If Gatekeeper blocks the first launch, close the warning, then open **System Settings > Privacy & Security**, scroll to **Security**, choose **Open Anyway** next to Mole Desk, and confirm **Open**. The same instructions are included in `Cài đặt.txt` and the app's **Không mở được app?** help link. Only override this warning for an app obtained from a source you trust. See [Apple's instructions](https://support.apple.com/en-us/102445). The app needs an Internet connection to install Mole when it is missing.
+Run `./make_installer.sh` to create `outputs/MoleDesk-1.0.zip`; where macOS disk-image creation is available, it also creates `outputs/MoleDesk-1.0.dmg`. To install the ZIP, expand it on the other Mac and drag `Mole Desk.app` to Applications. To install the DMG, open it and drag the app to Applications. This build is not notarized. If Gatekeeper blocks the first launch, close the warning, then open **System Settings > Privacy & Security**, scroll to **Security**, choose **Open Anyway** next to Mole Desk, and confirm **Open**. The same instructions are included in `Cài đặt.txt` and the app's **Không mở được app?** help link. Only override this warning for an app obtained from a source you trust. See [Apple's instructions](https://support.apple.com/en-us/102445). The app needs an Internet connection to install Mole when it is missing.
+
+Mole may inspect files inside other apps' data containers while cleaning. macOS can request access to those containers. To reduce repeat prompts, add Mole Desk under **System Settings > Privacy & Security > Full Disk Access** and restart the app. Full Disk Access grants broad file access, so enable it only if you trust this build. Apple notes that disk-management utilities with Full Disk Access don't receive additional prompts when accessing protected files.
 
 ## Code layout
 

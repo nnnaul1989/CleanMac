@@ -10,6 +10,10 @@ MOLE DESK — CÀI ĐẶT
 4. Chỉ làm theo các bước này nếu bạn tải Mole Desk từ nguồn bạn tin cậy. Không cần tắt Gatekeeper.
 5. Nếu Mole chưa có trên máy, chọn Cài Mole trong app. Cần kết nối Internet. App dùng Homebrew nếu có; nếu không, cài Mole trong thư mục người dùng ~/.local/bin.
 
+QUYỀN TRUY CẬP DỮ LIỆU ỨNG DỤNG
+
+Khi Mole quét dữ liệu của các ứng dụng khác, macOS có thể hỏi quyền truy cập. Để giảm các lần hỏi, mở System Settings > Privacy & Security > Full Disk Access, thêm Mole Desk rồi khởi động lại app. Full Disk Access cho phép truy cập rộng tới tệp trên máy; chỉ bật nếu bạn tin cậy bản Mole Desk đang dùng.
+
 Yêu cầu macOS 13 trở lên. Bản cài hỗ trợ cả Apple Silicon và Intel.
 
 Hướng dẫn của Apple: https://support.apple.com/en-us/102445

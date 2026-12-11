@@ -11,6 +11,7 @@ struct GatekeeperHelpView: View {
     ]
 
     var body: some View {
+        ScrollView {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 12) {
                 Image(systemName: "hand.raised.square.fill")
@@ -48,6 +49,22 @@ struct GatekeeperHelpView: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Về quyền truy cập dữ liệu ứng dụng")
+                    .font(.headline)
+                Text("Khi Mole quét dữ liệu của các ứng dụng khác, macOS có thể hỏi quyền truy cập. Để giảm các lần hỏi, mở System Settings > Privacy & Security > Full Disk Access, thêm Mole Desk rồi khởi động lại app.")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Full Disk Access cho phép truy cập rộng tới tệp trên máy. Chỉ bật nếu bạn tin cậy bản Mole Desk đang dùng.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.orange)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(BoardTheme.panel, in: RoundedRectangle(cornerRadius: 12))
+
             HStack {
                 Link("Hướng dẫn của Apple", destination: URL(string: "https://support.apple.com/en-us/102445")!)
                 Spacer()
@@ -56,7 +73,8 @@ struct GatekeeperHelpView: View {
             }
         }
         .padding(24)
-        .frame(width: 480)
+        }
+        .frame(width: 480, height: 570)
         .background(BoardTheme.canvas)
     }
 }

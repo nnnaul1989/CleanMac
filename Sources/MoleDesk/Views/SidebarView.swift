@@ -15,7 +15,7 @@ struct SidebarView: View {
             }
             Spacer()
             Button { showingFirstLaunchHelp = true } label: {
-                Label("Không mở được app?", systemImage: "questionmark.circle")
+                Label("Mở app & quyền riêng tư", systemImage: "questionmark.circle")
                     .font(.system(size: 12, weight: .medium))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.vertical, 8)
