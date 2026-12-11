@@ -11,7 +11,10 @@ trap 'rm -rf "$STAGE"' EXIT INT TERM
 cp -R "$APP" "$STAGE/Mole Desk.app"
 ln -s /Applications "$STAGE/Applications"
 cp "$ROOT/Install.txt" "$STAGE/Cài đặt.txt"
-ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
+mkdir -p "$STAGE/Mole Desk Installer"
+cp -R "$APP" "$STAGE/Mole Desk Installer/Mole Desk.app"
+cp "$ROOT/Install.txt" "$STAGE/Mole Desk Installer/Cài đặt.txt"
+ditto -c -k --sequesterRsrc --keepParent "$STAGE/Mole Desk Installer" "$ZIP"
 if hdiutil create -volname "Mole Desk" -srcfolder "$STAGE" -ov -format UDZO "$OUTPUT"; then
   echo "Created $OUTPUT"
 else

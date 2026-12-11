@@ -1,7 +1,15 @@
 MOLE DESK — CÀI ĐẶT
 
 1. Kéo Mole Desk.app vào thư mục Applications.
-2. Mở ứng dụng. Nếu macOS cảnh báo ứng dụng chưa được xác minh, bấm chuột phải vào app, chọn Open, rồi chọn Open lần nữa.
-3. Nếu Mole chưa có trên máy, chọn Cài Mole trong app. Cần kết nối Internet. App dùng Homebrew nếu có; nếu không, cài Mole trong thư mục người dùng ~/.local/bin.
+2. Mở ứng dụng. Nếu macOS hiện cảnh báo không thể xác minh nhà phát triển hoặc không thể kiểm tra ứng dụng:
+   a. Chọn Done để đóng cảnh báo.
+   b. Mở Apple menu > System Settings > Privacy & Security.
+   c. Kéo xuống phần Security và chọn Open Anyway cạnh thông báo về Mole Desk.
+   d. Xác nhận Open khi cảnh báo hiện lại; nhập mật khẩu Mac nếu được yêu cầu.
+3. Nếu không thấy Open Anyway, hãy thử mở Mole Desk một lần nữa rồi quay lại Privacy & Security.
+4. Chỉ làm theo các bước này nếu bạn tải Mole Desk từ nguồn bạn tin cậy. Không cần tắt Gatekeeper.
+5. Nếu Mole chưa có trên máy, chọn Cài Mole trong app. Cần kết nối Internet. App dùng Homebrew nếu có; nếu không, cài Mole trong thư mục người dùng ~/.local/bin.
 
 Yêu cầu macOS 13 trở lên. Bản cài hỗ trợ cả Apple Silicon và Intel.
+
+Hướng dẫn của Apple: https://support.apple.com/en-us/102445

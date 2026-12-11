@@ -6,7 +6,7 @@ A native macOS SwiftUI front end for the Mole command line tool. The app detects
 
 Run `./build.sh`. It creates a universal `outputs/MoleDesk.app` for Apple Silicon and Intel Macs.
 
-Run `./make_installer.sh` to create `outputs/MoleDesk-1.0.zip`; where macOS disk-image creation is available, it also creates `outputs/MoleDesk-1.0.dmg`. To install the ZIP, expand it on the other Mac and drag `MoleDesk.app` to Applications. To install the DMG, open it and drag the app to Applications. This build is not signed or notarized; on first launch, macOS may require right-clicking the app and choosing **Open**. The app needs an Internet connection to install Mole when it is missing.
+Run `./make_installer.sh` to create `outputs/MoleDesk-1.0.zip`; where macOS disk-image creation is available, it also creates `outputs/MoleDesk-1.0.dmg`. To install the ZIP, expand it on the other Mac and drag `Mole Desk.app` to Applications. To install the DMG, open it and drag the app to Applications. This build is not signed or notarized. If Gatekeeper blocks the first launch, close the warning, then open **System Settings > Privacy & Security**, scroll to **Security**, choose **Open Anyway** next to Mole Desk, and confirm **Open**. The same instructions are included in `Cài đặt.txt` and the app's **Không mở được app?** help link. Only override this warning for an app obtained from a source you trust. See [Apple's instructions](https://support.apple.com/en-us/102445). The app needs an Internet connection to install Mole when it is missing.
 
 ## Code layout
 
