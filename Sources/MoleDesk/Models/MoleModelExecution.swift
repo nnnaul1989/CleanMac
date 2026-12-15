@@ -84,7 +84,7 @@ import MoleCore
         } else {
             inputPipe = nil
         }
-        p.environment = ProcessInfo.processInfo.environment.merging(["TERM":"dumb","NO_COLOR":"1"]) { _, new in new }
+        p.environment = processEnvironment()
         let source = DispatchSource.makeReadSource(fileDescriptor: out.fileHandleForReading.fileDescriptor, queue: .global(qos: .userInitiated))
         source.setEventHandler { [weak self] in
             let data = out.fileHandleForReading.availableData
@@ -135,5 +135,31 @@ import MoleCore
         default: return "Đang thực hiện tác vụ"
         }
     }
+
+    private func processEnvironment() -> [String: String] {
+        var environment = ProcessInfo.processInfo.environment
+        let home = FileManager.default.homeDirectoryForCurrentUser.path
+        let preferredPaths = [
+            "/opt/homebrew/bin",
+            "/opt/homebrew/sbin",
+            "/usr/local/bin",
+            "/usr/local/sbin",
+            "\(home)/.local/bin",
+            "\(home)/homebrew/bin",
+            "\(home)/.linuxbrew/bin"
+        ]
+        let inheritedPaths = (environment["PATH"] ?? "/usr/bin:/bin:/usr/sbin:/sbin")
+            .split(separator: ":")
+            .map(String.init)
+        var seen = Set<String>()
+        let path = (preferredPaths + inheritedPaths)
+            .filter { !$0.isEmpty && seen.insert($0).inserted }
+            .joined(separator: ":")
+        environment["PATH"] = path
+        environment["TERM"] = "dumb"
+        environment["NO_COLOR"] = "1"
+        return environment
+    }
+
     func stop() { process?.terminate(); statusLine = "Đang dừng…" }
 }
